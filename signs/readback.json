@@ -1,0 +1,38 @@
+{
+ "reader": {
+  "signed_text": "Watch the message. Then press the green button and sign it back in your own way. When you finish, press the button again. If you have no camera, you can try an example. If you want to talk with a person, press the button for a person.",
+  "avatar": "default-female",
+  "made": "2026-12-25",
+  "seconds": 16.9,
+  "read_back": [
+   {
+    "model": "iris.5.gaze",
+    "text": "Watch the message, then press the button and sign your message in your own way. When you're done, press that button again. If you don't have a camera, you can type your message instead. If you want to speak with a person, press the button for a person.",
+    "confidence": 0.8
+   },
+   {
+    "model": "iris.5.glance",
+    "text": "Watch the message, then press the button and sign your response in your own way. When you're done, click that button. If you don't have a camera, you can try typing. If you want to speak with a person, press the button for a person.",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "consent": {
+  "signed_text": "Before you start, please read this. This app sends the words of a notice to a company named Sign-Speak. Their software shows you the notice in sign language. You can sign your answer on camera. Your video is sent to the same company. Their software reads your signing. After that, this app asks the company to delete your video. The company can use what it gets to improve its services and to train its AI. You must be 13 or older. This is for everyday messages. It is not for medical, legal, money or emergency matters. If you agree, tick the box and press the green button.",
+  "avatar": "default-female",
+  "made": "2026-12-25",
+  "seconds": 37.5,
+  "read_back": [
+   {
+    "model": "iris.5.gaze",
+    "text": "Before you start, please read this. This app sends a notice to a company named Signing Bell, whose software shows you the content in sign language. You can sign your answers, record your videos, and send them to the same company's software, which reads your responses. After that, this app asks the company to delete your video. The company can use what they get to improve their services and train their AI. You must be 13 or older. This is for everyday messages, not for medical, legal, money, or emergency matters. If you agree, tick the box and press the green button.",
+    "confidence": 0.95
+   },
+   {
+    "model": "iris.5.glance",
+    "text": "Before you start, please read this. This app sends a text notification to a company when you sign your name, and their software shows your signing. You can send your responses to the same company's software. After that, this app asks the company to delete your video. Companies can use what they get to improve their services and train their AI. You must be 13 or older. This is for everyday messages; it is not for medical, legal, money, or emergency matters. If you agree, tick the box and press the button.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

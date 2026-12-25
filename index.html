@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed For: a notice that checks it was understood</title>
+<meta name="description" content="Send a notice in ASL. The reader signs it back, and you learn which parts did not come through.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Ccircle cx=%275%27 cy=%275%27 r=%275%27 fill=%27%2317663a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><h1>Signed For</h1><p id="lead">A notice is delivered when the reader can sign it back.</p></header>
+<main>
+<section id="nokey" hidden>
+  <h2 tabindex="-1">This is a hackathon entry, not a public service</h2>
+  <p>Signed For was built for the IRIS 5 Hackathon. This page carries no Sign-Speak key of its own, so it cannot sign or read anything yet.</p>
+  <ul>
+    <li><strong>Judges:</strong> please open the prototype link in the submission form. It carries a key for judging.</li>
+    <li><strong>Developers:</strong> paste your own publishable Sign-Speak key here. The README shows how to run Signed For yourself.</li>
+  </ul>
+  <form id="keyform">
+    <label for="key">Publishable Sign-Speak key</label>
+    <input id="key" type="password" autocomplete="off" required placeholder="s8k_pk_..." aria-describedby="keyhelp keyerror">
+    <div class="row"><button class="main">Use this key</button></div>
+  </form>
+  <p id="keyerror" class="bad" role="alert"></p>
+  <p id="keyhelp" class="small">The key stays in this tab and is only sent to Sign-Speak. Secret keys (s8k_sk_) are refused, because they do not belong in a browser.</p>
+</section>
+
+<section id="consent" hidden>
+  <h2 tabindex="-1">Before you start</h2>
+  <div class="split">
+    <figure class="asl">
+      <video controls playsinline muted preload="none" poster="signs/consent.jpg" aria-label="This screen in ASL"><source src="signs/consent.mp4" type="video/mp4"></video>
+      <figcaption>This screen in ASL, signed by a Sign-Speak avatar. The written text is the full version.</figcaption>
+    </figure>
+    <div>
+      <p>Signed For uses Sign-Speak to sign notices and to read signed answers. Please read this first.</p>
+      <ul>
+        <li>The words of a notice are sent to Sign-Speak, so an avatar can sign them.</li>
+        <li>If you answer with your camera, that video is sent to Sign-Speak to be read. Signed For asks Sign-Speak to delete it as soon as it has been read. The sender never sees it.</li>
+        <li>If you press “That is not what I signed”, Sign-Speak is told that its reading was wrong.</li>
+        <li>Sign-Speak's terms let it use what it receives to run and improve its services, including to train its AI.</li>
+        <li>You must be 13 or older. If you are under 18, a parent or guardian must agree for you.</li>
+        <li>Signed For is for everyday notices. It is not for medical, legal, financial or emergency matters, or for the police.</li>
+      </ul>
+    </div>
+  </div>
+  <form id="consentform">
+    <label class="check" for="agree"><input id="agree" type="checkbox" required> <span>I have read this. I agree to the Sign-Speak <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">End User License Agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and to sending my words and video to Sign-Speak.</span></label>
+    <button class="main">Agree and continue</button>
+  </form>
+  <p class="small">Nothing is sent before you agree.</p>
+</section>
+
+<section id="write" hidden>
+  <h2 tabindex="-1">Write the notice</h2>
+  <label for="title">Title</label><input id="title" maxlength="120">
+  <label for="notice">Notice. One instruction per sentence works best.</label><textarea id="notice" rows="4" maxlength="4000"></textarea>
+  <div class="row"><button id="split" class="main">Find the facts</button><button id="example">Fill in an example</button></div>
+  <div id="send" hidden>
+    <h2 id="stepstitle" tabindex="-1">Test it before you send it</h2>
+    <p>Each tag is a fact the reader has to give back. Remove the ones that do not matter. Then test the notice: an avatar signs each step, IRIS 5 reads the signing, and you see which facts were lost on the way.</p>
+    <div class="row"><button id="test" class="main">Test the signed version</button></div>
+    <ol id="steps"></ol>
+    <h2>Give it to the reader</h2>
+    <div class="row"><button id="open" class="main">Open it as the reader</button><button id="link">Copy the reader's link</button></div>
+    <p class="small">The notice is stored inside the link. There is no database. In this hackathon version the link carries no Sign-Speak key, so a reader on another device would need one. “Open it as the reader” works in this tab.</p>
+  </div>
+</section>
+
+<section id="readit" hidden>
+  <p id="progress"></p>
+  <h2 id="rtitle" tabindex="-1"></h2>
+  <details id="howto"><summary>How this works, in ASL</summary>
+    <figure class="asl"><video controls playsinline muted preload="none" poster="signs/reader.jpg" aria-label="How to answer, in ASL"><source src="signs/reader.mp4" type="video/mp4"></video><figcaption>Signed by a Sign-Speak avatar</figcaption></figure>
+  </details>
+  <div class="pair">
+    <figure><figcaption>The notice says</figcaption><div id="noticeclip" class="screen"></div><p id="steptext"></p></figure>
+    <figure><figcaption id="answercap">You sign it back</figcaption><div class="screen" id="answer"><p id="idle">Your answer shows here.</p><video id="cam" muted playsinline aria-label="Your camera" hidden></video><div id="count" aria-hidden="true"></div><div id="light" hidden>Recording</div></div><p id="back"></p></figure>
+  </div>
+  <ul id="facts"></ul>
+  <div class="row"><button id="rec" class="main">Sign it back</button><button id="next" class="main" hidden>Next</button><button id="dispute" hidden>That is not what I signed</button><button id="person">I want a person for this</button></div>
+  <div id="nocam"><p class="small">No camera? A second avatar can give a sample answer:</p><div class="row"><button id="good">Sample: right answer</button><button id="slip">Sample: answer with a mistake</button></div></div>
+  <p class="small">Your video goes to Sign-Speak to be read. Signed For asks Sign-Speak to delete it right after. The sender never sees it.</p>
+</section>
+
+<section id="end" hidden>
+  <h2 id="endtitle" tabindex="-1">What came through</h2>
+  <pre id="receipt"></pre>
+  <div class="row"><button id="share" class="main">Send this to the sender</button><button id="again">Write another notice</button></div>
+  <p class="small">The sender gets only this text. There is no video in it, and nothing about how anyone signs.</p>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<footer><p>If a step does not come through twice, the notice failed, not the reader. That step goes to a person who signs. Signed For does not replace an interpreter for medical, legal or emergency matters.</p><p class="small">A hackathon prototype built on the Sign-Speak API. The signing avatars are Sign-Speak's.</p></footer>
+</body>
+</html>
