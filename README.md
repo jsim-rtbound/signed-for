@@ -8,14 +8,14 @@ Signed For was built for the IRIS 5 Hackathon. It runs in the browser, with no b
 
 A building posts a notice and calls it delivered. Nobody checks whether it made sense to the people who live there. Signed For sends the notice in ASL, asks the reader to sign it back in their own way, and tells the sender which facts came through.
 
-The signed notice is tested first. An avatar's signing is generated, so it can lose a fact too. In our runs, "Move your car out of Lot B by 8 a.m." came back from IRIS 5 without the letter B every time. "Move your car out of Lot B before 8 in the morning" kept everything.
+The signed notice is tested first. An avatar's signing is generated, so it can lose a fact too. In our runs, "Move your car out of Lot B by 8 a.m." came back from IRIS 5 without the letter B every time. "Move your car out of Lot B before 8 in the morning" kept everything most of the time. Spelling matters too: "9 a.m. to 3 p.m." came back right 4 times out of 4, and "9 am to 3 pm" never did, so the app spells times the first way before they are signed.
 
 ## Try it
 
 **Judges:** open the prototype link in the submission form. It ends in `#k=...`. That is a publishable key with a credit cap, made only for judging. The page keeps the key for that tab and takes it out of the address bar.
 
 1. Read the first screen and agree. Nothing is sent to Sign-Speak before that.
-2. Press **Fill in an example**, then **Test the signed version**. It takes about half a minute. A step that lost a fact turns red. Change its words and press Enter to test it again.
+2. Press **Fill in an example**, then **Test the signed version**. It takes about half a minute. A step that lost a fact turns red. Change its words and press Enter to test it again. Signing is generated fresh, so other steps can turn red now and then. Press Enter in that step to have it signed again.
 3. Press **Open it as the reader**. Without a camera, press **Sample: answer with a mistake**. An avatar signs Tuesday where the notice says Thursday.
 4. Press **Sample: right answer**. It uses other words, and the facts still match.
 5. Finish the notice and read what the sender gets.
@@ -29,7 +29,7 @@ Opened without a key, the page only says what it is and offers a field for your 
 You need Node 20 or newer and a Sign-Speak **publishable** key (`s8k_pk_...`).
 
 ```
-npm test        # 18 unit tests, no network
+npm test        # 19 unit tests, no network
 npm start       # serves this folder at http://localhost:8080
 ```
 

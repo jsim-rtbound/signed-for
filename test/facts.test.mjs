@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { compare, dispute, findFacts, keyword, lost, nextState, pack, receipt, splitSteps, unpack } from "../lib/facts.js";
+import { compare, dispute, findFacts, forSigning, keyword, lost, nextState, pack, receipt, splitSteps, unpack } from "../lib/facts.js";
 
 const results = (step, back, extra = []) => compare([...findFacts(step), ...extra], back).map((r) => r.result);
 
 test("a notice becomes one step per sentence", () => {
   assert.deepEqual(splitSteps("Water will be off Thursday from 9 a.m. to 3 p.m. Do not run the washer.\nCall Dr. Kim."), [
-    "Water will be off Thursday from 9 am to 3 pm.", "Do not run the washer.", "Call Dr Kim.",
+    "Water will be off Thursday from 9 a.m. to 3 p.m.", "Do not run the washer.", "Call Dr. Kim.",
   ]);
 });
 
@@ -83,4 +83,10 @@ test("a misreading gives the try back", () => {
   assert.equal(s.state, undefined);
   s = nextState(s, compare(s.facts, "I come Thursday."));
   assert.equal(s.state, "clear");
+});
+test("times are spelled for signing the way the avatar signs them clearly", () => {
+  assert.equal(forSigning("Closed from 9 am to 3pm."), "Closed from 9 a.m. to 3 p.m.");
+  assert.equal(forSigning("Closed from 9 a.m. to 3 p.m."), "Closed from 9 a.m. to 3 p.m.");
+  assert.equal(forSigning("I am in room 4."), "I am in room 4.");
+  assert.deepEqual(splitSteps("Move your car out of Lot B by 8 a.m."), ["Move your car out of Lot B by 8 a.m."]);
 });

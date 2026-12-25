@@ -2,7 +2,7 @@ import { KEY, BASE } from "./config.js";
 import { SignSpeak } from "./lib/signspeak.js";
 import { Gate, readLink } from "./lib/gate.js";
 import { openCamera, closeCamera, record } from "./lib/camera.js";
-import { compare, dispute, findFacts, keyword, lost, nextState, pack, receipt, splitSteps, unpack } from "./lib/facts.js";
+import { compare, dispute, findFacts, forSigning, keyword, lost, nextState, pack, receipt, splitSteps, unpack } from "./lib/facts.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -96,10 +96,11 @@ $("consentform").onsubmit = (e) => {
 // ---- clips ----
 // Links to generated clips work for about an hour, so a clip is kept for this tab and used again until then.
 const clips = JSON.parse(sessionStorage.getItem("signedfor-clips") ?? "{}");
+const clipId = (text, avatar = "default-female") => `${avatar}|${text}`;
 async function signed(text, avatar = "default-female") {
-  const id = `${avatar}|${text}`;
+  const id = clipId(text, avatar);
   if (clips[id]?.until > Date.now()) return clips[id].url;
-  const url = (await api.sign(text, { avatar })).output.url;
+  const url = (await api.sign(forSigning(text), { avatar })).output.url;
   clips[id] = { url, until: Date.now() + 45 * 60000 };
   sessionStorage.setItem("signedfor-clips", JSON.stringify(clips));
   return url;
@@ -164,7 +165,7 @@ function drawTest(s) {
     el("p", { className: "verdict", textContent: gone.length ? `✗ Lost in the signed version: ${gone.join("; ")}` : "✓ Every fact came through in the signed version" }),
     el("p", { textContent: `IRIS 5 read the avatar as: “${t.text}”` }));
   if (gone.length) {
-    text.append(el("p", { className: "small", textContent: "Change the words of this step above and press Enter to test it again." }));
+    text.append(el("p", { className: "small", textContent: "Change the words of this step above and press Enter. Press Enter without a change to have the same words signed again." }));
     if (s.text === splitSteps(EXAMPLE.text)[2]) text.append(el("p", { className: "small", textContent: `For this example, try: ${EXAMPLE.better}` }));
   }
   return el("div", { className: `test ${gone.length ? "lost" : "kept"}` }, player(t.url, "This step, signed by an avatar"), text);
@@ -172,6 +173,8 @@ function drawTest(s) {
 // The avatar's signing is generated, so it can lose a fact too. Sign the step, read it back with no hint,
 // and hold it to the same facts the reader will be held to.
 async function testStep(s) {
+  // The same words can be signed differently next time. After a loss, make a new clip instead of reading the same one again.
+  if (s.test?.results && lost(s.test.results).length) delete clips[clipId(s.text)];
   const mine = (s.test = { busy: "An avatar is signing this step…" });
   redraw(s);
   try {
