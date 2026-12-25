@@ -23,3 +23,5 @@ p.bad { color:var(--bad); font-weight:600; min-height:1.2em } a { color:var(--gr
 /* Laptops: both videos, the facts and the buttons fit on one screen. */
 @media (max-height: 820px) and (min-width: 700px) { #readit .screen { aspect-ratio:auto; height:34vh } #steptext, #back { min-height:2.6em; margin:.4em 0 } #readit .row, #facts { margin:8px 0 } }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important } }
+/* The status line sticks to the bottom. It must not cover or block a button, and a focused control must not hide behind it. */
+#status { pointer-events:none } #status:empty { min-height:0; padding:0; margin:0 } html { scroll-padding:16px 0 72px }
